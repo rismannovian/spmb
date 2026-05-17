@@ -119,86 +119,74 @@ require_once 'app/views/frontend/layouts/header.php';
             </div>
 
             <!-- FORM -->
-            <div class="col-lg-7">
+          <div class="col-lg-7">
 
-                <div class="card berita-card border-0 shadow-sm h-100">
+    <div class="card berita-card border-0 shadow-sm h-100">
 
-                    <div class="card-body p-4">
+        <div class="card-body p-4 d-flex flex-column justify-content-center text-center">
 
-                        <h4 class="fw-bold mb-4">
-                            Kirim Pesan
-                        </h4>
+            <div class="mb-4">
 
-                        <form>
+                <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center"
+                    style="width:90px; height:90px;">
 
-                            <div class="row">
-
-                                <div class="col-md-6 mb-3">
-
-                                    <label class="form-label">
-                                        Nama Lengkap
-                                    </label>
-
-                                    <input type="text"
-                                        class="form-control"
-                                        placeholder="Masukkan nama">
-
-                                </div>
-
-                                <div class="col-md-6 mb-3">
-
-                                    <label class="form-label">
-                                        Email
-                                    </label>
-
-                                    <input type="email"
-                                        class="form-control"
-                                        placeholder="Masukkan email">
-
-                                </div>
-
-                            </div>
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Subjek
-                                </label>
-
-                                <input type="text"
-                                    class="form-control"
-                                    placeholder="Masukkan subjek">
-
-                            </div>
-
-                            <div class="mb-3">
-
-                                <label class="form-label">
-                                    Pesan
-                                </label>
-
-                                <textarea class="form-control"
-                                    rows="5"
-                                    placeholder="Tulis pesan Anda"></textarea>
-
-                            </div>
-
-                            <button type="submit"
-                                class="btn btn-primary rounded-pill px-4">
-
-                                <i class="bi bi-send-fill"></i>
-
-                                Kirim Pesan
-
-                            </button>
-
-                        </form>
-
-                    </div>
+                    <i class="bi bi-whatsapp text-success"
+                        style="font-size:42px;"></i>
 
                 </div>
 
             </div>
+
+            <h3 class="fw-bold mb-3">
+
+                Hubungi Kami via WhatsApp
+
+            </h3>
+
+            <p class="text-muted mb-4">
+
+                Untuk informasi, pertanyaan,
+                maupun bantuan terkait SPMB
+                SMAN 1 Cigombong, silakan
+                hubungi admin melalui WhatsApp.
+
+            </p>
+
+            <div class="mb-4">
+
+                <h4 class="fw-bold text-success mb-1">
+
+                    0812-8178-7300
+
+                </h4>
+
+                <small class="text-muted">
+
+                    Admin SPMB SMAN 1 Cigombong
+
+                </small>
+
+            </div>
+
+            <div>
+
+                <a href="https://wa.me/6281281787300"
+                    target="_blank"
+                    class="btn btn-success rounded-pill px-4 py-2">
+
+                    <i class="bi bi-whatsapp"></i>
+
+                    Chat WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
         </div>
 

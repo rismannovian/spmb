@@ -4,9 +4,17 @@ $title = 'Detail Pengaduan';
 
 require_once 'app/views/admin/layouts/header.php';
 
+// VALIDASI
+if (empty($pengaduan)) {
+
+    setFlash('danger', 'Data pengaduan tidak ditemukan');
+
+    redirect('admin/pengaduan');
+}
+
 ?>
 
-<div class="card shadow-sm">
+<div class="card shadow-sm border-0">
 
     <!-- HEADER -->
     <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
@@ -18,7 +26,7 @@ require_once 'app/views/admin/layouts/header.php';
 
         </h5>
 
-        <a href="index.php?url=pengaduan"
+        <a href="index.php?url=admin/pengaduan"
             class="btn btn-light btn-sm">
 
             <i class="bi bi-arrow-left"></i>
@@ -47,7 +55,7 @@ require_once 'app/views/admin/layouts/header.php';
 
                     <div class="form-control bg-light">
 
-                        <?= htmlspecialchars($pengaduan['nama']); ?>
+                        <?= htmlspecialchars($pengaduan['nama'] ?? '-'); ?>
 
                     </div>
 
@@ -64,7 +72,7 @@ require_once 'app/views/admin/layouts/header.php';
 
                     <div class="form-control bg-light">
 
-                        <?= htmlspecialchars($pengaduan['email']); ?>
+                        <?= htmlspecialchars($pengaduan['email'] ?? '-'); ?>
 
                     </div>
 
@@ -81,7 +89,7 @@ require_once 'app/views/admin/layouts/header.php';
 
                     <div class="form-control bg-light">
 
-                        <?= htmlspecialchars($pengaduan['subjek']); ?>
+                        <?= htmlspecialchars($pengaduan['subjek'] ?? '-'); ?>
 
                     </div>
 
@@ -99,7 +107,7 @@ require_once 'app/views/admin/layouts/header.php';
                     <div class="form-control bg-light"
                         style="min-height:180px; white-space:pre-line;">
 
-                        <?= htmlspecialchars($pengaduan['pesan']); ?>
+                        <?= htmlspecialchars($pengaduan['pesan'] ?? '-'); ?>
 
                     </div>
 
@@ -107,10 +115,10 @@ require_once 'app/views/admin/layouts/header.php';
 
             </div>
 
-            <!-- STATUS & GAMBAR -->
+            <!-- STATUS -->
             <div class="col-lg-5">
 
-                <!-- STATUS -->
+                <!-- STATUS CARD -->
                 <div class="card border-0 shadow-sm mb-4">
 
                     <div class="card-body">
@@ -121,7 +129,7 @@ require_once 'app/views/admin/layouts/header.php';
 
                         </h6>
 
-                        <?php if ($pengaduan['status'] === 'baru') : ?>
+                        <?php if (($pengaduan['status'] ?? '') === 'baru') : ?>
 
                             <span class="badge bg-danger fs-6">
 
@@ -129,7 +137,7 @@ require_once 'app/views/admin/layouts/header.php';
 
                             </span>
 
-                        <?php elseif ($pengaduan['status'] === 'dibaca') : ?>
+                        <?php elseif (($pengaduan['status'] ?? '') === 'dibaca') : ?>
 
                             <span class="badge bg-warning text-dark fs-6">
 
@@ -137,7 +145,7 @@ require_once 'app/views/admin/layouts/header.php';
 
                             </span>
 
-                        <?php elseif ($pengaduan['status'] === 'dibalas') : ?>
+                        <?php elseif (($pengaduan['status'] ?? '') === 'dibalas') : ?>
 
                             <span class="badge bg-success fs-6">
 
@@ -153,7 +161,9 @@ require_once 'app/views/admin/layouts/header.php';
 
                             <i class="bi bi-calendar-event"></i>
 
-                            <?= date('d M Y H:i', strtotime($pengaduan['created_at'])); ?>
+                            <?= !empty($pengaduan['created_at'])
+                                ? date('d M Y H:i', strtotime($pengaduan['created_at']))
+                                : '-'; ?>
 
                         </small>
 
@@ -245,7 +255,7 @@ require_once 'app/views/admin/layouts/header.php';
                         Dibalas oleh:
                         <strong>
 
-                            <?= htmlspecialchars($pengaduan['dibalas_oleh']); ?>
+                            <?= htmlspecialchars($pengaduan['dibalas_oleh'] ?? '-'); ?>
 
                         </strong>
 
@@ -261,9 +271,9 @@ require_once 'app/views/admin/layouts/header.php';
         <div class="mt-4 d-flex gap-2 flex-wrap">
 
             <!-- BALAS -->
-            <?php if ($pengaduan['status'] !== 'dibalas') : ?>
+            <?php if (($pengaduan['status'] ?? '') !== 'dibalas') : ?>
 
-                <a href="index.php?url=pengaduan/balas/<?= $pengaduan['id']; ?>"
+                <a href="index.php?url=admin/pengaduan/balas/<?= $pengaduan['id']; ?>"
                     class="btn btn-primary">
 
                     <i class="bi bi-envelope-paper"></i>
@@ -274,7 +284,7 @@ require_once 'app/views/admin/layouts/header.php';
             <?php endif; ?>
 
             <!-- HAPUS -->
-            <a href="index.php?url=pengaduan/hapus/<?= $pengaduan['id']; ?>"
+            <a href="index.php?url=admin/pengaduan/hapus/<?= $pengaduan['id']; ?>"
                 class="btn btn-danger"
                 onclick="return confirm('Yakin ingin menghapus pengaduan ini?')">
 

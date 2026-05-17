@@ -4,6 +4,14 @@ $title = 'Balas Pengaduan';
 
 require_once 'app/views/admin/layouts/header.php';
 
+// VALIDASI
+if (empty($pengaduan)) {
+
+    setFlash('danger', 'Data pengaduan tidak ditemukan');
+
+    redirect('admin/pengaduan');
+}
+
 ?>
 
 <div class="card shadow-sm">
