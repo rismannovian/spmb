@@ -14,7 +14,7 @@ require_once 'app/views/frontend/layouts/header.php';
         <h1>Hubungi Kami</h1>
 
         <p>
-            Informasi dan layanan PPDB SMAN 1 Cigombong
+            Informasi dan layanan SPMB SMAN 1 Cigombong
         </p>
 
     </div>
@@ -69,7 +69,7 @@ require_once 'app/views/frontend/layouts/header.php';
 
                             <p class="text-muted mb-0">
 
-                                (0251) 123456
+                                0812-8178-7300
 
                             </p>
 
@@ -87,7 +87,7 @@ require_once 'app/views/frontend/layouts/header.php';
 
                             <p class="text-muted mb-0">
 
-                                smancigo@sman1cigombong.sch.id
+                                humas@sman1cigombong.sch.id
 
                             </p>
 

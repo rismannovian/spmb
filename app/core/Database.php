@@ -8,7 +8,7 @@ class Database
     private function __construct()
     {
         $host = 'localhost';
-        $db   = 'web';
+        $db   = 'spmb';
         $user = 'root';
         $pass = '';
         $charset = 'utf8mb4';

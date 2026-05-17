@@ -74,11 +74,43 @@ require_once 'app/views/frontend/layouts/header.php';
                         </div>
 
                         <!-- ISI -->
-                        <div class="lh-lg">
+                                            <?php
 
-                            <?= $informasi['isi']; ?>
+                        $isi = $informasi['isi'];
 
-                        </div>
+                        $isi = preg_replace_callback(
+                            '/<oembed url="(.*?)"><\/oembed>/',
+                            function ($matches) {
+
+                                $url = $matches[1];
+
+                                // Ambil video ID YouTube
+                                preg_match(
+                                    '/(?:youtu\.be\/|youtube\.com\/watch\?v=)([^&\?]+)/',
+                                    $url,
+                                    $videoId
+                                );
+
+                                if (!empty($videoId[1])) {
+
+                                    return '
+                                    <div class="ratio ratio-16x9 my-3">
+                                        <iframe
+                                            src="https://www.youtube.com/embed/' . $videoId[1] . '"
+                                            title="YouTube video"
+                                            allowfullscreen>
+                                        </iframe>
+                                    </div>';
+                                }
+
+                                return $url;
+                            },
+                            $isi
+                        );
+
+                        echo $isi;
+
+                        ?>
 
                         <!-- BUTTON -->
                         <div class="mt-5">

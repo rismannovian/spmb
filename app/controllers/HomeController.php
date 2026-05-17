@@ -77,6 +77,16 @@ class HomeController extends Controller
         $this->view('frontend/pengumuman/detail', $data);
     }
 
+    // ==========================
+    // HALAMAN PENGADUAN
+    // ==========================
+    public function pengaduan()
+        {
+            $data['title'] = 'Pengaduan';
+
+            $this->view('frontend/pengaduan/index', $data);
+        }
+
 
     // ==========================
     // HALAMAN KONTAK

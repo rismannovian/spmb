@@ -1,41 +1,31 @@
 <?php
 
 // ==========================
-// SESSION
-// ==========================
-function startSession()
-{
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-}
-
-// ==========================
 // AUTH
 // ==========================
 function isLogin()
 {
-    startSession();
     return isset($_SESSION['user']);
 }
 
 function user()
 {
-    startSession();
     return $_SESSION['user'] ?? null;
 }
 
 function checkRole($role)
 {
-    startSession();
-
     if (!isset($_SESSION['user'])) {
+
         header('Location: index.php?url=auth');
+
         exit;
     }
 
     if ($_SESSION['user']['role'] !== $role) {
+
         header('Location: index.php?url=auth/logout');
+
         exit;
     }
 }
@@ -46,6 +36,7 @@ function checkRole($role)
 function redirect($url)
 {
     header("Location: index.php?url=$url");
+
     exit;
 }
 
@@ -54,18 +45,14 @@ function redirect($url)
 // ==========================
 function setFlash($type, $message)
 {
-    startSession();
-
     $_SESSION['flash'] = [
-        'type' => $type,
+        'type'    => $type,
         'message' => $message
     ];
 }
 
 function flash()
 {
-    startSession();
-
     if (isset($_SESSION['flash'])) {
 
         $flash = $_SESSION['flash'];
@@ -73,7 +60,9 @@ function flash()
         echo '
         <div class="alert alert-' . $flash['type'] . ' alert-dismissible fade show">
             ' . $flash['message'] . '
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"></button>
         </div>
         ';
 
@@ -88,7 +77,9 @@ function activeMenu($url)
 {
     $current = $_GET['url'] ?? '';
 
-    return strpos($current, $url) !== false ? 'active' : '';
+    return strpos($current, $url) !== false
+        ? 'active'
+        : '';
 }
 
 // ==========================
@@ -97,6 +88,6 @@ function activeMenu($url)
 function pageTitle($title = '')
 {
     return !empty($title)
-        ? $title . ' - Aplikasi WEB'
-        : 'Aplikasi WEB';
+        ? $title . ' - Web SPMB'
+        : 'Web SPMB';
 }

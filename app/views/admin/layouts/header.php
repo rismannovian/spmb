@@ -222,7 +222,7 @@
 
     <?php
 
-    startSession();
+
 
     if (!isset($_SESSION['user'])) {
 
@@ -246,7 +246,7 @@
                 <i class="bi bi-file-earmark-text fs-1"></i>
 
                 <h5 class="mt-2 mb-0 fw-bold">
-                    Aplikasi SKL
+                    Admin SPMB
                 </h5>
 
                 <small class="text-light">
@@ -287,6 +287,14 @@
 
                     <i class="bi bi-megaphone"></i>
                     Pengumuman
+
+                </a>
+
+                <a href="index.php?url=admin/pengaduan"
+                    class="menu-item <?= activeMenu('pengaduan'); ?>">
+
+                    <i class="bi bi-chat-dots"></i>
+                    Pengaduan
 
                 </a>
 

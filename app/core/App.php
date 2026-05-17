@@ -159,6 +159,51 @@ class App
 
                 return ['home', 'detailPengumuman', $matches[1]];
             }
+            
+            
+            // ==========================
+            // ADMIN PENGADUAN
+            // ==========================
+
+            // INDEX
+            if ($url == 'admin/pengaduan') {
+
+                return ['pengaduan', 'index'];
+            }
+
+            // DETAIL
+            if (preg_match('#^admin/pengaduan/detail/([0-9]+)$#', $url, $matches)) {
+
+                return ['pengaduan', 'detail', $matches[1]];
+            }
+
+            // BALAS
+            if (preg_match('#^admin/pengaduan/balas/([0-9]+)$#', $url, $matches)) {
+
+                return ['pengaduan', 'balas', $matches[1]];
+            }
+
+            // KIRIM BALASAN
+            if (preg_match('#^admin/pengaduan/kirimBalasan/([0-9]+)$#', $url, $matches)) {
+
+                return ['pengaduan', 'kirimBalasan', $matches[1]];
+            }
+
+            // HAPUS
+            if (preg_match('#^admin/pengaduan/hapus/([0-9]+)$#', $url, $matches)) {
+
+                return ['pengaduan', 'hapus', $matches[1]];
+            }    
+
+
+            // ==========================
+            // PENGADUAN FRONTEND
+            // ==========================
+            if ($url == 'pengaduan') {
+
+                return ['home', 'pengaduan'];
+            }
+
 
 
 
@@ -172,6 +217,8 @@ class App
             
             return explode('/', filter_var($url, FILTER_SANITIZE_URL));
         }
+
+        
 
         return [];
     }

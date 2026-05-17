@@ -13,7 +13,7 @@ class AuthController extends Controller
 
         $pdo = Database::getInstance()->getConnection();
 
-        startSession();
+       
 
         $username = trim($_POST['username'] ?? '');
         $password = trim($_POST['password'] ?? '');
@@ -78,7 +78,7 @@ class AuthController extends Controller
 
     public function logout()
     {
-        startSession();
+    
 
         session_destroy();
 

@@ -101,6 +101,16 @@
 
                     </li>
 
+                     <!-- PENGADUAN -->
+                    <li class="nav-item">
+                        <a class="nav-link"
+                            href="index.php?url=pengaduan">
+
+                            Pengaduan
+
+                        </a>
+                    </li>
+
                         <!-- KONTAK -->
                         <li class="nav-item">
 

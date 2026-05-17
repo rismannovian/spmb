@@ -36,22 +36,71 @@ require_once 'app/views/frontend/layouts/header.php';
 
                         <div class="card berita-card border-0 shadow-sm h-100">
 
-                            <!-- GAMBAR -->
+                           <!-- GAMBAR -->
                             <div class="berita-image-wrapper">
 
-                                <?php if (!empty($i['gambar'])) : ?>
+                                <?php
 
-                                    <img src="public/uploads/<?= htmlspecialchars($i['gambar']); ?>"
-                                        class="card-img-top berita-img"
-                                        alt="<?= htmlspecialchars($i['judul']); ?>">
+                                // DEFAULT IMAGE
+                               $thumbnail = 'assets/img/default-news.png';
 
-                                <?php else : ?>
+                                // =========================
+                                // JIKA ADA GAMBAR UPLOAD
+                                // =========================
+                                if (!empty($i['gambar'])) {
 
-                                    <img src="https://via.placeholder.com/600x400"
-                                        class="card-img-top berita-img"
-                                        alt="No Image">
+                                    $thumbnail =
+                                        'public/uploads/' .
+                                        htmlspecialchars($i['gambar']);
+                                }
 
-                                <?php endif; ?>
+                                // =========================
+                                // JIKA TIDAK ADA GAMBAR
+                                // CARI VIDEO YOUTUBE
+                                // =========================
+                                else {
+
+                                    // Cari oembed dari CKEditor
+                                    if (
+                                        preg_match(
+                                            '/<oembed url="(.*?)"><\/oembed>/',
+                                            $i['isi'],
+                                            $matches
+                                        )
+                                    ) {
+
+                                        $url = $matches[1];
+
+                                        // Ambil VIDEO ID
+                                        preg_match(
+                                            '/(?:youtu\.be\/|youtube\.com\/watch\?v=)([^&\?]+)/',
+                                            $url,
+                                            $videoId
+                                        );
+
+                                        // Jika ditemukan video
+                                        if (!empty($videoId[1])) {
+
+                                            $thumbnail =
+                                                'https://img.youtube.com/vi/' .
+                                                $videoId[1] .
+                                                '/hqdefault.jpg';
+                                        }
+                                    }
+                                }
+
+                                ?>
+
+                                <!-- THUMBNAIL -->
+                                <img
+                                    src="<?= $thumbnail; ?>"
+                                    class="card-img-top berita-img"
+                                    alt="<?= htmlspecialchars($i['judul']); ?>"
+                                    style="
+                                        height:220px;
+                                        object-fit:cover;
+                                    "
+                                >
 
                                 <!-- KATEGORI -->
                                 <span class="badge kategori-badge">
